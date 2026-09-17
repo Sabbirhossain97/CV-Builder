@@ -660,7 +660,7 @@ function Template3({ save, load, loading, exportJSON, importJSON, draftLoading }
                                     <section className="mb-9">
                                         <SectionTitle title="Languages" />
 
-                                        <div className="space-y-3">
+                                        <div className="space-y-0">
                                             {languages[0]
                                                 .filter((language) => language.name)
                                                 .map((language, index) => (
