@@ -1,16 +1,11 @@
 import React from 'react'
-
 import { useState, useContext, useRef } from 'react'
 import { DataContext } from '../../pages/CVBuilder'
-import { Form, Email, Phone, Location } from '../SvgComponents/SVG';
+import { Email, Phone, Location } from '../SvgComponents/SVG';
 import { months, parseDescription, parseProjectDetails, parseActivityDetails, colorPicker, dateConverter } from '../helpers/helpers';
 import ReactToPrint from 'react-to-print';
-import Tooltip from '@mui/material/Tooltip';
-import Tabs from '@mui/material/Tabs';
 import Box from '@mui/material/Box';
-import Tab from '@mui/material/Tab';
 import Image from 'next/image';
-import Template2 from './Template2';
 import { fontPicker } from '../helpers/helpers';
 import {
     FormControl,
@@ -34,24 +29,13 @@ function Template({ save, load, loading, exportJSON, importJSON, draftLoading })
     const targetRef = useRef();
     const importInputRef = useRef(null);
     const [colors, setColors] = useState("");
-    const { imageUrls, personalInformation, summary, employment, education, socials, skills, project, extraCurricular, certification, languages, hobbies, reference, skillExpLevel, langLevel, previewTemplate, profileCompleteness } = useContext(DataContext);
+    const { imageUrls, personalInformation, summary, employment, education, socials, skills, project, extraCurricular, certification, languages, hobbies, reference, skillExpLevel, langLevel, profileCompleteness } = useContext(DataContext);
     const [{ firstname, lastname, email, phone, country, city, occupation, postalcode }] = personalInformation[0]
     const [picture] = imageUrls[0];
     const [{ summary: about }] = summary[0];
     const [showExpLevel] = skillExpLevel;
     const [showLangLevel] = langLevel;
-    const { interests: test } = hobbies[0];
-    const [showTemplate, setShowTemplate] = previewTemplate;
-    const [tabValue, setTabValue] = React.useState('1');
     const [selectedFont, setSelectedFont] = useState("Inter, sans-serif");
-
-    const handleFontChange = (font) => {
-        setSelectedFont(font);
-    };
-
-    const handleTabChange = (event, newValue) => {
-        setTabValue(newValue);
-    };
 
     const handleColorChange = (name) => {
         setColors(name)

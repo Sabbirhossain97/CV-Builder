@@ -1,8 +1,5 @@
-import React from "react";
 import Link from "next/link";
-
 import { Box, Container, Divider, Typography } from "@mui/material";
-
 import GitHubIcon from "@mui/icons-material/GitHub";
 import FavoriteRoundedIcon from "@mui/icons-material/FavoriteRounded";
 

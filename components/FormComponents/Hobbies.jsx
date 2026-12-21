@@ -1,4 +1,3 @@
-import React from "react";
 import { useContext } from "react";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -6,7 +5,7 @@ import Grid from "@mui/material/Grid";
 import TextField from "@mui/material/TextField";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { DataContext } from "../../pages/CVBuilder";
-import { Button, Autocomplete, Chip } from "@mui/material";
+import { Autocomplete, Chip } from "@mui/material";
 
 export default function Hobbies({
   deleteCustomSection,
@@ -14,12 +13,6 @@ export default function Hobbies({
 }) {
   const getData = useContext(DataContext);
   const [hobbiesDetails, setHobbiesDetails] = getData.hobbies;
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setHobbiesDetails({ [name]: value });
-  };
-
 
   return (
     <Box sx={{ display: "flex", flexDirection: "column", marginTop: "20px" }}>
@@ -58,14 +51,6 @@ export default function Hobbies({
             options={[]}
             value={hobbiesDetails}
             onChange={(_, newValue) => {
-
-              // let updatedHobbies= Array.from(
-              //   new Set(
-              //     newValue
-              //       .map((item) => item.trim())
-              //       .filter(Boolean)
-              //   )
-              // );
 
               setHobbiesDetails(newValue);
             }}

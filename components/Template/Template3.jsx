@@ -1,9 +1,6 @@
-import React, { useContext, useRef, useState } from "react";
+import { useContext, useRef, useState } from "react";
 import Image from "next/image";
 import ReactToPrint from "react-to-print";
-import Tooltip from "@mui/material/Tooltip";
-import Tabs from "@mui/material/Tabs";
-import Tab from "@mui/material/Tab";
 import Box from "@mui/material/Box";
 import { DataContext } from "../../pages/CVBuilder";
 import {
@@ -54,7 +51,6 @@ function Template3({ save, load, loading, exportJSON, importJSON, draftLoading }
         reference,
         skillExpLevel,
         langLevel,
-        previewTemplate,
         profileCompleteness
     } = useContext(DataContext);
 
@@ -65,22 +61,12 @@ function Template3({ save, load, loading, exportJSON, importJSON, draftLoading }
     const [{ summary: about } = {}] = summary[0] || [{}];
     const [showExpLevel] = skillExpLevel || [];
     const [showLangLevel] = langLevel || [];
-    const [{ hobbies: interests } = {}] = hobbies || [{}];
-    const [, setShowTemplate] = previewTemplate || [];
     const [selectedFont, setSelectedFont] = useState("Inter, sans-serif");
-
-    const handleFontChange = (font) => {
-        setSelectedFont(font);
-    };
 
     const primaryColor = colors || "#1e2b40";
 
     const handleColorChange = (color) => {
         setColors(color);
-    };
-
-    const handleTabChange = (_, newValue) => {
-        setTabValue(newValue);
     };
 
     const hasData = (items, fields = []) =>

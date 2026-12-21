@@ -1,6 +1,6 @@
 import { useState, useContext } from "react";
 import Typography from "@mui/material/Typography";
-import { Button, Autocomplete, Chip } from "@mui/material";
+import { Button } from "@mui/material";
 import Box from "@mui/material/Box";
 import AddIcon from "@mui/icons-material/Add";
 import Grid from "@mui/material/Grid";
@@ -32,7 +32,6 @@ export default function Projects({
     const [disabledEditor, setDisabledEditor] = useState(false);
     const [openModal, setOpenModal] = useState(false);
     const [liveLinkErrors, setLiveLinkErrors] = useState({});
-    const [githubLinkErrors, setGithubLinkErrors] = useState({});
 
     const isValidUrl = (value) => {
         try {
@@ -42,8 +41,6 @@ export default function Projects({
             return false;
         }
     };
-
-    console.log('Certifications:', certifications)
 
     const handleOk = () => {
         setOpenModal(false)
