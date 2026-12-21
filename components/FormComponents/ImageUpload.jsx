@@ -1,5 +1,4 @@
-import React from "react";
-import { useState, useEffect, useContext, useCallback } from "react";
+import { useState, useEffect, useContext } from "react";
 import Image from "next/image";
 import { DataContext } from "../../pages/CVBuilder";
 import Typography from "@mui/material/Typography";
@@ -47,7 +46,6 @@ export default function Practice() {
     imageData.forEach((image) => newImageUrls.push(URL.createObjectURL(image)));
     setImageUrlData(newImageUrls);
   }, [imageData, setImageUrlData,]);
-
 
   return (
     <Box style={{ marginTop: "60px" }}>

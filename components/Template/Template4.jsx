@@ -62,10 +62,6 @@ function Template4({ save, load, loading, exportJSON, importJSON, draftLoading }
     ] = personalInformation?.[0] || [{}];
     const [selectedFont, setSelectedFont] = useState("Inter, sans-serif");
 
-    const handleFontChange = (font) => {
-        setSelectedFont(font);
-    };
-
     const [{ summary: about } = {}] = summary?.[0] || [{}];
     const [showExpLevel] = skillExpLevel || [];
     const [showLangLevel] = langLevel || [];

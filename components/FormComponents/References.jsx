@@ -11,9 +11,6 @@ import AccordionSummary from "@mui/material/AccordionSummary";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { DataContext } from "../../pages/CVBuilder";
 import 'react-quill/dist/quill.snow.css';
-import dynamic from 'next/dynamic';
-
-const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
 export default function References({
     deleteCustomSection,
@@ -59,7 +56,6 @@ export default function References({
         clone[inputKey] = obj;
         setReferenceDetails([...clone]);
     };
-
 
     return (
         <Box sx={{ display: "flex", flexDirection: "column", marginTop: "20px" }}>

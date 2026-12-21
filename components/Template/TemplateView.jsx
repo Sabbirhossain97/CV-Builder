@@ -1,15 +1,12 @@
 import Template from "./Template";
-import React, { useEffect } from 'react'
-import { useState, useContext, useRef } from 'react'
+import React from 'react'
+import { useState, useContext } from 'react'
 import { DataContext } from '../../pages/CVBuilder'
-import { Form, Email, Phone, Location } from '../SvgComponents/SVG';
-import { months, parseDescription, parseProjectDetails, parseActivityDetails, colorPicker, dateConverter } from '../helpers/helpers';
-import ReactToPrint from 'react-to-print';
+import { Form } from '../SvgComponents/SVG';
 import Tooltip from '@mui/material/Tooltip';
 import Tabs from '@mui/material/Tabs';
 import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
-import Image from 'next/image';
 import Template2 from './Template2';
 import Template3 from "./Template3";
 import Template4 from "./Template4";
@@ -30,33 +27,6 @@ const isFilledValue = (value) => {
   }
 
   return value !== null && value !== undefined;
-};
-
-const hasCompletedEntry = (section) =>
-  Array.isArray(section) &&
-  section.some((entry) => {
-    if (!entry || typeof entry !== "object") return false;
-
-    const values = Object.entries(entry)
-      .filter(([key]) => key !== "id")
-      .map(([, value]) => value);
-
-    return values.length > 0 && values.every(isFilledValue);
-  });
-
-const getCompletedSections = (resume) => {
-  const sections = [
-    ["Personal Details", resume["personal Details"]],
-    ["Summary", resume.summary],
-    ["Employment", resume.Experience],
-    ["Education", resume.Education],
-    ["Social", resume.Socials],
-    ["Skills", resume.Skills],
-  ];
-
-  return sections
-    .filter(([, sectionData]) => hasCompletedEntry(sectionData))
-    .map(([sectionName]) => sectionName);
 };
 
 const blobUrlToBase64 = async (blobUrl) => {
@@ -85,13 +55,7 @@ const blobUrlToBase64 = async (blobUrl) => {
 };
 
 const TemplateView = () => {
-  const targetRef = useRef();
-  const [colors, setColors] = useState("");
-  const { imageUrls, personalInformation, summary, employment, education, socials, skills, project, certification, extraCurricular, languages, hobbies, reference, skillExpLevel, langLevel, previewTemplate, completed, profileCompleteness } = useContext(DataContext);
-  const [{ firstname, lastname, email, phone, country, city, occupation, postalcode }] = personalInformation[0]
-  const [picture] = imageUrls[0];
-  const [{ summary: about }] = summary[0];
-  const { hobbies: interests } = hobbies[0];
+  const { imageUrls, personalInformation, summary, employment, education, socials, skills, project, certification, extraCurricular, languages, hobbies, reference, skillExpLevel, langLevel, previewTemplate, profileCompleteness } = useContext(DataContext);
   const [showTemplate, setShowTemplate] = previewTemplate;
   const [tabValue, setTabValue] = React.useState('template_1');
   const [open, setOpen] = useState(false);
@@ -114,7 +78,6 @@ const TemplateView = () => {
   const [saveLoading, setSaveLoading] = useState(false);
   const [loadingDraft, setLoadingDraft] = useState(false);
   const [loadingDraftMessage, setLoadingDraftMessage] = useState("");
-  const importInputRef = useRef(null);
 
   const buildResumeData = async () => {
     let savedProfileImage = "";
@@ -132,7 +95,6 @@ const TemplateView = () => {
     return {
       version: 1,
       exportedAt: new Date().toISOString(),
-
       profileImage: savedProfileImage,
       "personal Details": personalDetails,
       summary: professionalSummary,
@@ -155,19 +117,6 @@ const TemplateView = () => {
   const handleTabChange = (event, newValue) => {
     setTabValue(newValue);
   };
-
-  const handleColorChange = (name) => {
-    setColors(name)
-  }
-
-  const cleanSocialLinks = socialLinksDetails.map((social) => ({
-    type:
-      social.type ||
-      social.label?.toLowerCase() ||
-      "",
-    label: social.label || "",
-    linkurl: social.linkurl || "",
-  }));
 
   const saveResume = async () => {
     try {

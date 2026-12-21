@@ -1,10 +1,8 @@
 
-import * as React from "react";
 import { useState, useContext } from "react";
 import Typography from "@mui/material/Typography";
 import { Button, Checkbox, FormControlLabel } from "@mui/material";
 import Box from "@mui/material/Box";
-import Alert from "@mui/material/Alert";
 import AddIcon from "@mui/icons-material/Add";
 import Grid from "@mui/material/Grid";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
@@ -34,7 +32,7 @@ export default function Employment() {
   const [openModal, setOpenModal] = useState(false);
   const [alertOpen, setAlertOpen] = useState(false);
 
-  const showAlert = (message) => {
+  const showAlert = () => {
     setAlertOpen(true);
   };
 
@@ -146,15 +144,6 @@ export default function Employment() {
     };
 
     setEmploymentDetails(updatedEmploymentDetails);
-  };
-
-  const isDescriptionCompleted = (description = "") => {
-    const plainText = description
-      .replace(/<[^>]*>/g, "")
-      .replace(/&nbsp;/g, " ")
-      .trim();
-
-    return plainText.length > 0;
   };
 
   return (

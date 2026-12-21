@@ -1,4 +1,3 @@
-import * as React from "react";
 import { useState, useContext } from "react";
 import { Button, Checkbox, FormControlLabel } from "@mui/material";
 import Typography from "@mui/material/Typography";
@@ -25,10 +24,6 @@ export default function Education() {
   };
 
   const [educationDetails, setEducationDetails] = getData.education;
-
-  const showAlert = (message) => {
-    setAlertOpen(true);
-  };
 
   const handleAlertClose = (_, reason) => {
     if (reason === "clickaway") return;
